@@ -182,4 +182,138 @@ Smoking           20000
 dtype: int64
 ``` 
 
+Nah, setelah melihat persebaran missing values pada dataset ini dapat kita tentukan mana yang akan diisi menggunakan mean, median, modus, atau bahkan di drop (dihapus). Untuk step pertama pada proses handling missing values kali ini saya memilih menghapus(drop) NaN yang ada pada _Student ID_. Sebab, _Student ID_ bisa dikatakan sebagai NIM, sehingga tidak mungkin ada NIM yang kosong ataupun sama. 
+
+```
+df = df.dropna(subset=['Student ID']) #membuang nilai NaN yang ada pada student_id
+df.isnull().sum()
+``` 
+**Output :**
+```
+Student ID            0
+Age               18053
+Gender            17999
+Height            18028
+Weight            18013
+Blood Type        18037
+BMI               17986
+Temperature       17975
+Heart Rate        18039
+Blood Pressure    17984
+Cholesterol       18014
+Diabetes          17923
+Smoking           18012
+dtype: int64
+```
+
+Setelah itu lakukan proses pengisian missing values entah menggunakan mean, median atapun modus. Namun, karena ada beberapa data yang bertipe object akan saya isi menggunakan modus. 
+
+```
+df_new = df.copy() # buat salinan dari df agar tetap aman saat di modifikasi 
+
+
+# Yang menggunakan Modus, karena tipe datanya object
+
+## Gender
+mode_gender = df['Gender'].mode()[0] # ambil nilai modus pada kolom gender
+df_new['Gender'] = df['Gender'].fillna(mode_gender)
+
+## Blood Type 
+mode_blood = df['Blood Type'].mode()[0] 
+df_new['Blood Type'] = df['Blood Type'].fillna(mode_blood)
+
+## Smoking 
+mode_smoke = df['Smoking'].mode()[0]
+df_new['Smoking'] = df['Smoking'].fillna(mode_smoke)
+
+## Cholesterol
+mode_chol = df['Cholesterol'].mode()[0]
+df_new['Cholesterol'] = df['Cholesterol'].fillna(mode_chol)
+
+## diabetes 
+mode_diabet = df['Diabetes'].mode()[0]
+df_new['Diabetes']= df['Diabetes'].fillna(mode_diabet)
+```
+
+
+```df_new = df.copy()``` bertujuan untuk menyalin dataset agar tetap aman saat dimodifikasi kedepannya 
+
+
+kemudian sekarang pengisian missing values menggunakan mean/median. namun, sebelum itu cek dulu pada dataset apakah mengandung nilai outliers atau tidak. Sehingga jika kalau ditemukan nilai outlier akan diisi menggunakan median, namun jika tidak akan diisi menggunakan mean (rata-rata). 
+
+```
+## outliers 
+df_numerical = df_new[['Age', 'Height', 'Weight', 'BMI', 'Temperature', 'Heart Rate', 'Blood Pressure']]
+
+# Flag untuk melacak apakah ada outliers
+outliers_found = False
+
+# Loop untuk memeriksa setiap kolom
+for col in df_numerical:
+    Q1 = df_new[col].quantile(0.25)  # Kuartil pertama
+    Q3 = df_new[col].quantile(0.75)  # Kuartil ketiga
+    IQR = Q3 - Q1  # Rentang Interkuartil
+    
+    # Tentukan batas bawah dan atas untuk outliers
+    lower_bound = Q1 - 1.5 * IQR
+    upper_bound = Q3 + 1.5 * IQR
+    
+    # Deteksi outliers
+    outliers = df_new[(df_new[col] < lower_bound) | (df_new[col] > upper_bound)]
+    
+    if not outliers.empty:  # Jika ada outliers
+        print(f"Outliers ditemukan di kolom {col}")
+        outliers_found = True
+
+# Jika tidak ada outliers di semua kolom
+if not outliers_found:
+    print("Tidak ada outliers yang ditemukan di kolom-kolom yang diperiksa.")
+```
+
+**Output :**
+```
+Outliers ditemukan di kolom BMI
+Outliers ditemukan di kolom Temperature
+```
+
+Karena outliers ditemukan pada kolom _BMI_ dan _Temperature_ maka saya akan mengisinya dengan median. Dan sisanya akan menggunakan mean (rata-rata) karena aman dari outliers. 
+
+```
+not_outlier = df_new[['Age', 'Height', 'Weight', 'Heart Rate', 'Blood Pressure']]
+df_outlier = df_new[['BMI', 'Temperature']]
+
+## untuk not_outlier 
+for col in not_outlier.select_dtypes(include=['float64', 'int64']).columns:
+    mean_val = not_outlier[col].mean()  # Menghitung rata-rata (mean)
+    
+    # Mengisi missing values dengan mean ke df_new
+    df_new[col] = df_new[col].fillna(mean_val)
+
+## untuk outlier 
+for column in df_outlier.select_dtypes(include=['float64', 'int64']).columns:
+    median_val = df_outlier[column].median() # mencari median 
+    df_new[column] = df_new[column].fillna(median_val) #mengisi missing values
+
+df_new.isnull().sum()
+```
+
+**Output :**
+```
+Student ID        0
+Age               0
+Gender            0
+Height            0
+Weight            0
+Blood Type        0
+BMI               0
+Temperature       0
+Heart Rate        0
+Blood Pressure    0
+Cholesterol       0
+Diabetes          0
+Smoking           0
+dtype: int64
+``` 
+
+
 
