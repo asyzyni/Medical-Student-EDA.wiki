@@ -15,7 +15,9 @@ Exploratory Data Analysis atau (EDA) adalah proses awal dalam analisis data yang
 
 Dataset yang saya gunakan kali ini adalah dataset yang memuat informasi mengenai data kesehatan mahasiswa kedokteran pada suatu universitas.
 
-![Medical Students Dataset](https://github.com/asyzyni/IPSD-EDA/blob/main/Foto/Screenshot%202024-10-02%20at%2016.06.22.png)
+
+![Kaggle Dataset](https://github.com/asyzyni/IPSD-EDA/blob/main/Foto/Kaggle.png)
+
 
 ## Medical Students Dataset EDA ##
 
@@ -33,7 +35,8 @@ df
 ```
 
 **output** : 
-![Medical Students Dataset](https://github.com/asyzyni/IPSD-EDA/blob/main/Foto/Screenshot%202024-10-02%20at%2016.06.22.png)
+
+![Medical Students Dataset](https://github.com/asyzyni/IPSD-EDA/blob/main/Foto/Dataset-in-Python.png)
 
 
 ### Basic Information About Dataset ### 
