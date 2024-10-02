@@ -88,5 +88,98 @@ df.describe()
 
 **Output : **
 
+![](https://github.com/asyzyni/IPSD-EDA/blob/main/Foto/Statistic%20Describe.png)
+
+### Unique, Duplicate, and Missing Values ### 
+* **Unique Values** 
+```
+#nilai unik
+unique_counts = {} #buat dictionary kosong untuk menaruh hasil iterasi
+
+for column in df.columns: #looping untuk mengecek semua kolom pada df
+    unique_count = df[column].nunique() #digunakan untuk mengecek nilai unik di setiap kolom df
+    unique_counts[column] = unique_count 
+
+uniq_df = pd.DataFrame(list(unique_counts.items()), columns = ['Kolom', 'Nilai Unik']) #untuk mengubah dictionary unique_counts menjadi dataframe
+
+print("persebaran nilai unik : ")
+print(uniq_df)
+```
+
+**Output :**
+```
+persebaran nilai unik : 
+             Kolom  Nilai Unik
+0       Student ID       98976
+1              Age          17
+2           Gender           2
+3           Height       98992
+4           Weight       99026
+5       Blood Type           4
+6              BMI       98983
+7      Temperature       99006
+8       Heart Rate          40
+9   Blood Pressure          50
+10     Cholesterol         130
+11        Diabetes           2
+12         Smoking           2 
+```
+
+* **Duplicate Values**
+
+```
+duplicate_counts = {} #buat dictionary untuk menyimpang hasil iterasi loop 
+
+for kolom in df.columns: #looping untuk mengecek semua nilai duplicate pada df 
+    duplicate_count = df[kolom].nunique()
+    duplicate_counts[kolom] = duplicate_count
+
+duplicated_df = pd.DataFrame(list(duplicate_counts.items()), columns=['kolom', 'Nilai Duplikat']) 
+
+print("Persebaran nilai duplikat : ")
+print(duplicated_df)
+```
+
+**Output :**
+```
+Persebaran nilai duplikat : 
+             kolom  Nilai Duplikat
+0       Student ID           98976
+1              Age              17
+2           Gender               2
+3           Height           98992
+4           Weight           99026
+5       Blood Type               4
+6              BMI           98983
+7      Temperature           99006
+8       Heart Rate              40
+9   Blood Pressure              50
+10     Cholesterol             130
+11        Diabetes               2
+12         Smoking               2
+``` 
+
+* **Missing Values** 
+```
+df.isnull().sum() 
+```
+
+**Output :**
+```
+Student ID        20000
+Age               20000
+Gender            20000
+Height            20000
+Weight            20000
+Blood Type        20000
+BMI               20000
+Temperature       20000
+Heart Rate        20000
+Blood Pressure    20000
+Cholesterol       20000
+Diabetes          20000
+Smoking           20000
+dtype: int64
+``` 
 
 
