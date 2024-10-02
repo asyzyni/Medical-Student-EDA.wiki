@@ -36,5 +36,21 @@ df
 ![Medical Students Dataset](https://github.com/asyzyni/IPSD-EDA/blob/main/Foto/Screenshot%202024-10-02%20at%2016.06.22.png)
 
 
+### Basic Information About Dataset ### 
+**1. Ukuran Data** 
+```
+df.shape
+```
+
+**output :**
+```
+(200000, 13)
+```
+
+**2. Informasi Dataset**
+```
+df.info()
+```
+
 
 
