@@ -315,5 +315,59 @@ Smoking           0
 dtype: int64
 ``` 
 
+### Visualisasi Data ### 
+Sebelum di visualisasikan sebaiknya kita membulatkan kolom _Height_ dan _Weight_ 
+
+```
+df_new['Height'] = df_new['Height'].round(0).astype(float)
+df_new['Weight'] = df_new['Weight'].round(0).astype(float)
+df_new['Height'].head() 
+```
+
+**Output :**
+```
+0    162.0
+1    152.0
+2    183.0
+4    175.0
+5    151.0
+Name: Height, dtype: float64
+```
+
+Cek 5 data awal dari kolom _Weight_ 
+```
+df_new['Weight'].head()
+```
+
+**Output :**
+```
+0    72.0
+1    48.0
+2    56.0
+4    46.0
+5    69.0
+Name: Weight, dtype: float64
+```
+
+**1. Boxplot**
+```
+#hapus Student ID terlebih dahulu
+df_graphics = df_new[['Age', 'Height', 'Weight', 'BMI', 'Temperature', 'Heart Rate', 'Blood Pressure', 'Cholesterol']]
+
+plt.figure(figsize=(15, 8))
+
+# Membuat boxplot untuk setiap kolom numerik
+for i, col in enumerate(df_graphics.select_dtypes(include=['float64', 'int64']).columns):
+    plt.subplot(1, len(df_graphics.select_dtypes(include=['float64', 'int64']).columns), i + 1)
+    plt.boxplot(df_graphics[col])  # Mengabaikan nilai NaN
+    plt.title(col)
+    plt.xlabel("Nilai")
+    
+plt.suptitle("Boxplot untuk Semua Kolom Numerik", fontsize=16)
+plt.tight_layout()
+plt.show()
+```
+
+**Output :**
 
 
