@@ -315,39 +315,15 @@ Smoking           0
 dtype: int64
 ``` 
 
-### Visualisasi Data ### 
-Sebelum di visualisasikan sebaiknya kita membulatkan kolom _Height_ dan _Weight_ 
-
+### Transformasi Data ### 
 ```
 df_new['Height'] = df_new['Height'].round(0).astype(float)
 df_new['Weight'] = df_new['Weight'].round(0).astype(float)
-df_new['Height'].head() 
+df_new['Cholesterol'] = df_new['Cholesterol'].round(0).astype(float)
+df_new['Heart Rate'] = df_new['Heart Rate'].round(0).astype(float)
 ```
 
-**Output :**
-```
-0    162.0
-1    152.0
-2    183.0
-4    175.0
-5    151.0
-Name: Height, dtype: float64
-```
-
-Cek 5 data awal dari kolom _Weight_ 
-```
-df_new['Weight'].head()
-```
-
-**Output :**
-```
-0    72.0
-1    48.0
-2    56.0
-4    46.0
-5    69.0
-Name: Weight, dtype: float64
-```
+### Visualisasi Data ### 
 
 **1. Boxplot**
 ```
@@ -369,5 +345,68 @@ plt.show()
 ```
 
 **Output :**
+
+<img width="839" alt="boxplot" src="https://github.com/user-attachments/assets/2a3f6626-dfad-4e21-8e2c-457b55e3326a">
+
+**2. Korelasi & Heatmap**
+
+Cek korelasi terlebih dahulu
+
+```
+correlation = df_graphics.corr()
+corrleation
+```
+Kemudian buat heatmapnya 
+
+```
+correlation = df_graphics.corr()
+plt.figure(figsize=(16, 12))
+sns.heatmap(correlation, annot = True, annot_kws ={'size' : 10}, cmap = 'coolwarm', cbar=True, fmt='.2f', square=False)
+plt.show()
+```
+
+**Output :**
+
+![](https://github.com/asyzyni/Medical-Student-EDA/blob/main/Foto/Screenshot%202024-10-03%20at%2013.12.14.png)
+
+
+**3. Nilai Unik (Bar chart)**
+```
+for_uniqval = df_new.drop(columns=['Student ID', 'Weight', 'Height', 'Temperature', 'BMI', 'Cholesterol', 'Blood Pressure'])
+
+for col in for_uniqval.columns:
+    plt.figure(figsize=(10, 6))
+    unique_counts = for_uniqval[col].value_counts(dropna=False)  # Counting NaN values as well
+    sns.barplot(x=unique_counts.index.astype(str), y=unique_counts.values)
+    plt.xticks(rotation=45)
+    plt.title(f'Unique Values and Counts in {col}')
+    plt.ylabel('Count')
+    plt.xlabel(col)
+    plt.savefig(f'{col}_unique_values_plot.png', bbox_inches='tight')
+    plt.show()
+```
+
+
+**Output :**
+* Age 
+
+![](https://github.com/asyzyni/Medical-Student-EDA/blob/main/Foto/Age_unique_values_plot.png)
+
+* Gender 
+
+![](https://github.com/asyzyni/Medical-Student-EDA/blob/main/Foto/Gender_unique_values_plot.png)
+
+
+* Blood Type 
+
+![](https://github.com/asyzyni/Medical-Student-EDA/blob/main/Foto/Blood%20Type_unique_values_plot.png)
+
+* Heart Rate 
+
+![](https://github.com/asyzyni/Medical-Student-EDA/blob/main/Foto/Heart%20Rate_unique_values_plot.png)
+
+* Diabetes
+
+![](https://github.com/asyzyni/Medical-Student-EDA/blob/main/Foto/Diabetes_unique_values_plot.png)
 
 
